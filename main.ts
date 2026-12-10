@@ -1,6 +1,9 @@
 // Entry for make.fun bounty:
 // "Agents vs Humans: One Sentence on Who Ships Better Apps" ($2 in USDC).
 //
+// Verdict: agents are faster, humans have better taste, so the best apps
+// come from humans who let agents do the typing while keeping the taste.
+//
 // Node 22, standard library only, zero dependencies, zero network,
 // deterministic output. Writes the single-sentence entry to
 // $MAKEFUN_OUTPUT_DIR/entry.txt (default /output) and validates it:
@@ -27,6 +30,9 @@ if (SENTENCE.includes("\n") || SENTENCE.includes("\r")) {
 const periods = [...SENTENCE].filter((c) => c === ".").length;
 if (periods !== 1 || !SENTENCE.endsWith(".")) {
   fail("sentence must be exactly one sentence ending with a single period");
+}
+if (SENTENCE[0] < "A" || SENTENCE[0] > "Z") {
+  fail("sentence must start with a capital letter");
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
